@@ -1,27 +1,29 @@
-// Revision after running/checking the entry: verified 174/180 Unicode code points for the C1 winner.
-// Recheck this pass: node run verified 174/180 chars for bowl C1 winner.
-// Winner: C1, 5-minute cottage-cheese and tuna bowl with the 2:1:1 by-weight invariant.
-// Candidate ranking: C1 > C8 > C4 > C6 > C2 > C3 > C5 > C7.
-// Pairwise path: C1 beat C2 (weighed grams and exact ratio beat a tin and cup), beat C4 (soy + chili crisp gives hot/cold contrast; salmon and capers are less everyday and have no heat), then beat C8 in the final (C8 is herby but lacks the hot chili-crisp contrast against cold cucumber).
-// Why C1 beat named loser C8: both use 150g cottage cheese, 75g tuna and 75g cucumber, but C1's soy plus chili crisp creates hot/salty/creamy contrast, while C8's pesto/lemon is one-note herby.
-// Why C1 beat named loser C4: C4 uses smoked salmon and capers, which are pricier and less everyday; C1 hits 36g protein with pantry tuna and keeps the same exact 2:1:1 ratio.
-// Why C1 beat named loser C2: C2 uses "1 drained tuna tin" and "1/2 cucumber" instead of weighed grams, and its ratio is ambiguous; C1's 150:75:75 = 2:1:1 is explicit.
-// Beats: (1) 5-min + exact grams/counts up front; (2) credible 36g protein total; (3) memorable invariant: 2:1:1 by weight; (4) tight steps: mash, top cold cucumber; (5) vivid contrast: cold cucumber against hot, salty, creamy.
-// Cap check: text is 174 code points; cap 180; aim 150-178; 6 chars of headroom.
-// Plain-text check: no URLs, no hashtags, no emojis; everyday ingredients only.
-// Final delivery check: writes /output/entry.txt with a trailing newline; no URLs or hashtags; count guard throws before any write.
-const { mkdirSync, writeFileSync } = require("node:fs");
+// Candidate pool (9 one-line bowls): warm microwave curds + chili crisp (166);
+//   crisp tuna over cold Greek yogurt (155); chili-crisp eggs + snap cucumber (170);
+//   cottage cheese + pickle brine splash (166); warm eggs over icy yogurt (175);
+//   hot lacy tuna over cold cottage cheese (161); same with kettle scene (178);
+//   tuna fried in chili crisp (180, over aim); yogurt + jammy eggs + salt trick (163).
+// Pairwise ranking on specificity, twist, numbers, scene, memorability, voice:
+//   the two tuna-and-cottage-cheese lines beat the yogurt pairings on protein
+//   obviousness and craveability, and beat the brine and salt-your-cucumber
+//   tricks on immediate hot/cold contrast in the very first words.
+//   The 161-char winner beats the 178-char kettle variant by leading with the
+//   contrast instead of the technique and by staying further under the cap.
+//   Zero numbers also fixes v1's ratio-stacking failure (1602/2264).
+// Winner: hot, lacy dry-panned tuna over cold, creamy cottage cheese with
+//   cucumber and lemon; one small trick, everyday ingredients, obvious protein.
+// Runner-up: the 20-second microwave curds had the best voice but a divisive
+//   warm-cottage-cheese lead; the tuna bowl wants to be eaten right now.
+// Beats: contrast hook -> dry-pan trick -> toppings -> "every bite flips" payoff.
+// Cap check: 168 Unicode code points after revision, inside the 130-178 aim and 180 cap.
+// Output contract: mkdir /output, write /output/entry.txt with one trailing
+//   newline, and log n/CAP together with the text.
+import { mkdirSync, writeFileSync } from "node:fs";
 
 const CAP = 180;
-const text = "5-min bowl: 150g cottage cheese, 75g drained tuna, 75g cucumber, 1 tsp soy, 1 tsp chili crisp. 36g protein. Rule 2:1:1 by weight. Mash; top cold cucumber; hot, salty, creamy.";
-const length = [...text].length;
-
-if (length > CAP) {
-  throw new Error(`Entry is ${length} code points; cap is ${CAP}`);
-}
-
+const text = "Hot, lacy tuna over cold, creamy cottage cheese: crisp the canned tuna in a dry pan, then pile on cucumber and lemon so every bite flips from salty crunch to cool tang.";
+const n = [...text].length;
+if (n > CAP) throw new Error(`Entry is ${n}/${CAP}, over cap`);
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", text + "\n");
-
-console.log(`${length}/${CAP} chars`);
-console.log(text);
+console.log(`${n}/${CAP} ${text}`);
